@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reloj Digital - Zonas Horarias</title>
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Courier New', monospace;
+    padding: 20px;
+}
+
+.container{
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    max-width: 800px;
+    width: 100%;
+}
+
+h1{
+    text-align: center;
+    color: #fff;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    text-shadow: 0 0 10px rgba(102, 126, 234, 0.8);
+}
+
+.clocks-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.clock{
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    border: 2px solid #667eea;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 
+        0 10px 25px rgba(102, 126, 234, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s;
+}
+
+.clock:hover{
+    transform: translateY(-5px);
+    box-shadow: 
+        0 15px 35px rgba(102, 126, 234, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.city{
+    color: #667eea;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.time{
+    color: #00ff88;
+    font-size: 2em;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+    margin-bottom: 8px;
+}
+
+.timezone{
+    color: #999;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.date{
+    color: #764ba2;
+    font-size: 0.85em;
+    margin-top: 8px;
+}
+
+@media (max-width: 600px){
+    h1{
+        font-size: 1.8em;
+    }
+
+    .clocks-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .time{
+        font-size: 1.5em;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>⏰ Reloj Global</h1>
+    
+    <div class="clocks-grid" id="clocks">
+        <!-- Los relojes se generarán con JavaScript -->
+    </div>
+</div>
+
+<script>
+const timezones = [
+    { city: 'Nueva York', tz: 'America/New_York' },
+    { city: 'Londres', tz: 'Europe/London' },
+    { city: 'París', tz: 'Europe/Paris' },
+    { city: 'Tokio', tz: 'Asia/Tokyo' },
+    { city: 'Sídney', tz: 'Australia/Sydney' },
+    { city: 'Dubai', tz: 'Asia/Dubai' },
+    { city: 'Hong Kong', tz: 'Asia/Hong_Kong' },
+    { city: 'Los Ángeles', tz: 'America/Los_Angeles' },
+    { city: 'Chicago', tz: 'America/Chicago' },
+    { city: 'Bangkok', tz: 'Asia/Bangkok' },
+    { city: 'Singapur', tz: 'Asia/Singapore' },
+    { city: 'Moscú', tz: 'Europe/Moscow' }
+];
+
+function createClocks(){
+    const clocksContainer = document.getElementById('clocks');
+    
+    timezones.forEach(({ city, tz }) => {
+        const clockDiv = document.createElement('div');
+        clockDiv.className = 'clock';
+        clockDiv.innerHTML = `
+            <div class="city">${city}</div>
+            <div class="time" data-tz="${tz}">--:--:--</div>
+            <div class="timezone">${tz}</div>
+            <div class="date" data-date-tz="${tz}">--/--/----</div>
+        `;
+        clocksContainer.appendChild(clockDiv);
+    });
+}
+
+function updateClocks(){
+    const now = new Date();
+    
+    document.querySelectorAll('.time').forEach(timeElement => {
+        const tz = timeElement.getAttribute('data-tz');
+        
+        const formatter = new Intl.DateTimeFormat('es-ES', {
+            timeZone: tz,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
+        
+        const time = formatter.format(now);
+        timeElement.textContent = time;
+    });
+    
+    document.querySelectorAll('.date').forEach(dateElement => {
+        const tz = dateElement.getAttribute('data-date-tz');
+        
+        const dateFormatter = new Intl.DateTimeFormat('es-ES', {
+            timeZone: tz,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        });
+        
+        const date = dateFormatter.format(now);
+        dateElement.textContent = date;
+    });
+}
+
+// Crear relojes al cargar
+createClocks();
+
+// Actualizar cada segundo
+updateClocks();
+setInterval(updateClocks, 1000);
+</script>
+
+</body>
+</html>
