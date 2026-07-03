@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9ecf,#ffd6e8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+.card{
+    width:90%;
+    max-width:700px;
+    background:white;
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    animation:aparecer 1s ease;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    color:#ff2f75;
+    margin-bottom:15px;
+}
+
+img{
+    width:220px;
+    border-radius:15px;
+    margin:20px 0;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+p{
+    font-size:18px;
+    color:#444;
+    line-height:1.6;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff2f75;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ff0f60;
+}
+
+#mensaje{
+    display:none;
+    margin-top:30px;
+    font-size:22px;
+    color:#ff2f75;
+    animation:aparecer .8s;
+}
+
+.heart{
+    position:absolute;
+    color:#ff2f75;
+    animation:caer linear infinite;
+}
+
+@keyframes caer{
+    from{
+        transform:translateY(-10vh);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>❤️ Para Agustina ❤️</h1>
+
+<img src="https://picsum.photos/400/300" id="foto">
+
+<p>
+Desde que llegaste a mi vida todo es un poco más lindo.
+Me haces sonreír sin darme cuenta y disfruto cada momento contigo.
+</p>
+
+<br>
+
+<p>
+Quería aprovechar esta pequeña página para decirte algo que hace tiempo guardo...
+</p>
+
+<button onclick="mostrar()">
+Haz clic aquí 💌
+</button>
+
+<div id="mensaje">
+<h2>¿Quieres ser mi novia? ❤️</h2>
+<p>Me gustas muchísimo, Agustina.</p>
+</div>
+
+</div>
+
+<script>
+function mostrar(){
+    document.getElementById("mensaje").style.display="block";
+}
+
+function corazones(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(15+Math.random()*30)+"px";
+    h.style.animationDuration=(3+Math.random()*5)+"s";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>{
+        h.remove();
+    },7000);
+}
+
+setInterval(corazones,250);
+</script>
+
+</body>
+</html>
